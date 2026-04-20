@@ -1,26 +1,68 @@
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/htl-stp-ecer/.github/main/profile/raccoon-logo.svg" alt="raccoon-slides" width="100"/>
+
 # raccoon-slides
 
-A Typst presentation theme for [RaccoonOS](https://github.com/htl-stp-ecer) — earthy light-mode slides built for educational robotics talks at HTBLuVA St. Pölten.
+**The Typst presentation theme for RaccoonOS talks.**
 
-![Color palette: warm off-white background, amber accents, earthy greens and blues](raccoon_optimized.svg)
+Earthy light-mode slides · Cards & badges · Speaker transitions · Data pipelines
 
-## Fonts
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Typst](https://img.shields.io/badge/Typst-0.12+-239DAD?logo=typst&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-KIPR%20Wombat-orange)
 
-The theme uses two fonts. Install them or pass `--font-path fonts/` when compiling:
+</div>
 
-| Font | Use |
-|---|---|
-| [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) | Body text |
-| [JetBrains Mono](https://www.jetbrains.com/legalnotice/fonts/) | Code, labels, monospace |
+---
 
-TTF files are included in `fonts/` for convenience.
+raccoon-slides is the shared Typst theme for [RaccoonOS](https://github.com/htl-stp-ecer) conference presentations. It provides the full RaccoonOS earthy aesthetic — warm off-white backgrounds, amber accents, and a consistent component library — so every talk looks like it belongs to the same project.
 
-## Usage
+Built for ECER student talks at HTBLuVA St. Pölten, it works for any educational robotics presentation.
+
+---
+
+## What's Inside
+
+| Component | What it does |
+|:----------|:-------------|
+| **Color palette** | 10 named colors — `ink`, `amber`, `green`, `rust`, `sky`, `berry`, `bg-*`, `dim` |
+| **section-title** | Large slide header with amber accent bar and optional subtitle |
+| **card / accent-card / bar-card** | Neutral, top-stripe, and left-bar content cards |
+| **tag** | Small monospace badge in any theme color |
+| **thread** | Italic amber quote box for recurring narrative motifs |
+| **item** | Colored ▸ bullet point |
+| **slide-footer** | Bottom footer strip with conference label and page number |
+| **top-accent / bottom-accent** | Full-bleed 2pt edge bars |
+| **raccoon-bg** | Faded raccoon silhouette on the right edge |
+| **speaker-slide** | Full speaker-switch slide with raccoon, tag, name, and accent lines |
+| **method-row** | Colored left-bar row for method comparison tables |
+| **rec-card** | Numbered recommendation card with colored circle |
+| **info-row** | Labeled metric row, with optional `bad: true` rust highlight |
+| **code-block** | Monospaced code box |
+| **pipeline-step / pipeline-arrow** | Vertical data pipeline diagram |
+
+---
+
+## Getting Started
+
+**Fonts required:** [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) (body) and [JetBrains Mono](https://www.jetbrains.com/legalnotice/fonts/) (code/labels). TTF files are included in `fonts/`.
+
+**1. Import the package**
 
 ```typ
 #import "@htl-stp-ecer/raccoon-slides:0.1.0": *
+```
 
-// set rules must be in your document scope — not inside a function
+Or locally during development:
+
+```typ
+#import "path/to/raccoon-typst-package/lib.typ": *
+```
+
+**2. Set up the page** (must be in document scope — Typst `set` rules don't propagate out of functions)
+
+```typ
 #set page(
   width: 254mm,
   height: 142.9mm,
@@ -30,84 +72,90 @@ TTF files are included in `fonts/` for convenience.
 #set text(font: "Space Grotesk", fill: ink, size: 11pt)
 ```
 
-Compile with:
+**3. Compile**
 
 ```sh
 typst compile --font-path path/to/fonts your-talk.typ output.pdf
 ```
 
-See [`examples/example.typ`](examples/example.typ) for a full working slide deck.
+See [`examples/example.typ`](examples/example.typ) for a complete working deck.
 
-## Components
+---
+
+## Component Reference
 
 ### Colors
 
-| Variable | Hex | Use |
-|---|---|---|
-| `bg-light` | `#FAFAF7` | Page background |
-| `bg-card` | `#F0EDE8` | Card fill |
-| `bg-border` | `#DDD8D0` | Card stroke |
-| `ink` | `#2A2421` | Body text |
-| `dim` | `#6B6259` | Secondary text |
-| `amber` | `#C48A20` | Primary accent |
-| `green` | `#4A7A2E` | Positive / success |
-| `rust` | `#BA643C` | Warning / hardware |
-| `sky` | `#4A7FA0` | Info / secondary |
-| `berry` | `#7A4060` | Extra accent |
-
-### Layout helpers
-
 ```typ
-#top-accent()                  // full-bleed 2pt bar at top edge
-#bottom-accent(color: rust)    // full-bleed 2pt bar at bottom edge
-#slide-footer(3, 17)           // page number footer
-#slide-footer(3, 17, label: "My Conference · My Talk")
-#raccoon-bg(size: 100mm)       // faded raccoon silhouette on right
+bg-light  bg-card  bg-border  bg-footer   // backgrounds
+ink  dim                                   // text
+amber  green  rust  sky  berry             // accents
 ```
 
-### Content components
+### Layout
 
 ```typ
-#section-title("Heading", subtitle: "Optional subtitle")
-#tag("LABEL")
-#tag("LABEL", color: rust)
-#thread[Recurring narrative motif in italic amber.]
+#top-accent()                              // full-bleed amber bar at top edge
+#bottom-accent(color: rust)               // full-bleed bar at bottom edge, custom color
+#slide-footer(3, 17)                      // "3 / 17" page counter + default label
+#slide-footer(3, 17, label: "ECER 2026 · My Talk")
+#raccoon-bg(size: 100mm)                  // faded raccoon on right (title slides)
+#raccoon-bg(size: 80mm, path: "my.svg")  // custom size or asset path
+```
+
+### Typography & Badges
+
+```typ
+#mono[inline monospace text]
+#tag("LABEL")                  // amber badge
+#tag("LABEL", color: rust)    // custom color badge
+```
+
+### Content
+
+```typ
+#section-title("Heading")
+#section-title("Heading", subtitle: "Smaller line below")
+
+#thread[Narrative motif — italic amber box.]
+
 #item(color: green)[Bullet point text]
-#mono[Monospace inline text]
 ```
 
 ### Cards
 
 ```typ
-#card[Neutral card with border]
+#card[Neutral bordered card]
 #card(width: 60%)[Narrower card]
+
 #accent-card(color: amber)[Card with colored top stripe]
 #bar-card(color: sky)[Card with colored left bar]
-#info-row("Sensor", "Value or description")
-#info-row("Sensor", "Broken value", bad: true)
+
+#info-row("Sensor", "Description of value")
+#info-row("Sensor", "Broken value", bad: true)  // red highlight
 ```
 
-### Structured slides
+### Structured Components
 
 ```typ
-// Numbered recommendation list
-#rec-card(1, "Title", "Explanation text.", green)
+// Method comparison table row
+#method-row("Mahony", "Classical complementary filter.", "9", amber)
 
-// Method comparison row
-#method-row("Mahony", "Classical complementary filter", "9", amber)
+// Numbered recommendation
+#rec-card(1, "Calibrate first", "Just rotate by hand — no equipment needed.", green)
 
-// Data pipeline diagram
+// Data pipeline
 #pipeline-step("STM32", "custom driver · 1 kHz", amber)
-#pipeline-arrow("SPI 20 MHz")
-#pipeline-step("Raspberry Pi", "middleware", sky)
+#pipeline-arrow("SPI 20 MHz · packed structs")
+#pipeline-step("Raspberry Pi", "raccoon middleware", sky)
 
-// Code block
+// Monospaced code box
 #code-block(width: 60%)[
   mark_heading_reference()
   turn_to_heading(degrees: 90)
 ]
 
-// Speaker switch slide (full slide, call after #pagebreak())
+// Full speaker-switch slide (call after #pagebreak())
 #speaker-slide(
   "Hardware & Firmware",
   "Matthias Greil",
@@ -116,8 +164,22 @@ See [`examples/example.typ`](examples/example.typ) for a full working slide deck
 )
 ```
 
+---
+
+## Part of RaccoonOS
+
+raccoon-slides is one piece of the full platform:
+
+| Repository | What it is |
+|:-----------|:-----------|
+| [raccoon-lib](https://github.com/htl-stp-ecer/raccoon-lib) | Core C++ robotics library — motion, odometry, step missions |
+| [raccoon-cli](https://github.com/htl-stp-ecer/raccoon-cli) | Dev toolchain — scaffolding, hardware wizard, `raccoon run` |
+| [raccoon-example](https://github.com/htl-stp-ecer/raccoon-example) | Reference robot — start here if you're new |
+| [documentation](https://raccoon-docs.pages.dev/) | Full platform docs |
+
+---
+
 ## License
 
-MIT — see [LICENSE](LICENSE).
-
-Raccoon SVG artwork by the RaccoonOS team, HTBLuVA St. Pölten.
+Copyright (C) 2026 Tobias Madlberger, Matthias Greil  
+Licensed under the MIT License — see [LICENSE](LICENSE) for details.
