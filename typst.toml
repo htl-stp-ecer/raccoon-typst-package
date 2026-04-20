@@ -1,0 +1,9 @@
+[package]
+name = "raccoon-slides"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Tobias Madlberger", "Matthias Greil"]
+license = "MIT"
+description = "RaccoonOS presentation theme for Typst — earthy light-mode slides for educational robotics talks"
+repository = "https://github.com/htl-stp-ecer/raccoon-typst-package"
+keywords = ["presentation", "slides", "robotics", "raccoon"]
